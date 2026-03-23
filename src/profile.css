@@ -1,0 +1,148 @@
+.profile-container {
+  padding: 40px;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.profile-header {
+  background: linear-gradient(90deg, #005bea, #00c6fb);
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  width: 40%;
+}
+
+.profile-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: white;
+  color: black;
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.role {
+  background: white;
+  color: black;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* GRID */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: linear-gradient(90deg, #005bea, #00c6fb);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* ORDERS */
+.orders-section {
+  margin-top: 30px;
+}
+.profile-container {
+  padding: 40px;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.profile-header {
+  background: linear-gradient(90deg, #005bea, #00c6fb);
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.profile-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: white;
+  color: black;
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.role {
+  background: white;
+  color: black;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* GRID */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: linear-gradient(90deg, #005bea, #00c6fb);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* ORDERS */
+.orders-section {
+  margin-top: 30px;
+}
+
+.order-card {
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 20px;
+  margin-top: 15px;
+  border-radius: 12px;
+  align-items: center;
+}
+
+.order-card {
+  width: 40%;
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 20px;
+  margin-top: 15px;
+  border-radius: 12px;
+  align-items: center;
+}
+
+.order-card img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+}
