@@ -4,6 +4,7 @@ import Signup from "./Signup";
 import Dashboard from "./Dashboard";
 import Store from "./Store";
 import Profile from "./profile";
+import Otp from "./otp";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
 
+        <Route path="/otp" element={<Otp />} />
         <Route path="/signup" element={<Signup />} />
 
         <Route path="/dashboard" element={<Dashboard />} />

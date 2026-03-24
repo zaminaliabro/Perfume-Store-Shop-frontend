@@ -12,15 +12,21 @@ function Login() {
     password: "",
   });
 
+  const [loading, setLoading] = useState(false); // ✅ ADD THIS
+
+  // ✅ Handle input change
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
+  // ✅ Login function
   const login = async () => {
-    if (form.email === "" || form.password === "") {
+    if (!form.email || !form.password) {
       Swal.fire({
         toast: true,
         position: "top-end",
@@ -32,54 +38,26 @@ function Login() {
       return;
     }
 
+    setLoading(true); // 🔄 start loading
+
     try {
       const res = await axios.post("http://localhost:2000/api/login", form);
 
-      const userId = res.data.userId;
+      // ✅ Save userId (important for OTP page)
+      localStorage.setItem("userId", res.data.userId);
 
-      // 🔥 OTP POPUP
-      const { value: otp } = await Swal.fire({
-        title: "Enter OTP",
-        input: "text",
-        inputPlaceholder: "Enter OTP sent to email",
-        showCancelButton: true,
+      navigate("/otp", {
+        state: { userId: res.data.userId },
       });
-
-      if (!otp) return;
-
-      // ✅ VERIFY OTP
-      const verifyRes = await axios.post(
-        "http://localhost:2000/api/verify-otp",
-        {
-          userId,
-          otp,
-        },
-      );
-
-      // ✅ Save user
-      localStorage.setItem("loggedUser", JSON.stringify(verifyRes.data));
-
-      Swal.fire({
-        icon: "success",
-        title: "Login Successful",
-        timer: 2000,
-        showConfirmButton: false,
-      });
-
-      setTimeout(() => {
-        if (verifyRes.data.role === "admin") {
-          navigate("/dashboard");
-        } else {
-          navigate("/store");
-        }
-      }, 2000);
     } catch (err) {
-      console.log("FULL ERROR:", err.response);
+      console.error("Login Error:", err);
 
       Swal.fire({
         icon: "error",
         title: err.response?.data?.message || "Login Failed",
       });
+    } finally {
+      setLoading(false); // 🔄 stop loading
     }
   };
 
@@ -88,16 +66,26 @@ function Login() {
       <div className="login-box">
         <h2>Login</h2>
 
-        <input name="email" placeholder="Email" onChange={handleChange} />
+        <input
+          name="email"
+          placeholder="Email"
+          value={form.email}
+          onChange={handleChange}
+          disabled={loading}
+        />
 
         <input
           name="password"
           type="password"
           placeholder="Password"
+          value={form.password}
           onChange={handleChange}
+          disabled={loading}
         />
 
-        <button onClick={login}>Login</button>
+        <button onClick={login} disabled={loading}>
+          {loading ? <span className="loader"></span> : "Login"}
+        </button>
 
         <p>
           Don't have an account?
