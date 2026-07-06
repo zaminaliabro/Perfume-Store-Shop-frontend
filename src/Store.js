@@ -9,7 +9,7 @@ function Store() {
   const [user, setUser] = useState(null);
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState("cod");
+
   const [showCart, setShowCart] = useState(false);
   const [image, setImage] = useState(
     "https://images.unsplash.com/photo-1501004318641-b39e6451bec6",
